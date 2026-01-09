@@ -1,0 +1,30 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: prometheus-server
+  namespace: monitoring
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: prometheus
+  template:
+    metadata:
+      labels:
+        app: prometheus
+    spec:
+      containers:
+        - name: prometheus
+          image: prom/prometheus:latest
+          args:
+            - "--config.file=/etc/prometheus/prometheus.yml"
+            - "--storage.tsdb.retention.time={{ .Values.server.retention }}"
+          ports:
+            - containerPort: 9090
+          resources:
+            limits:
+              cpu: "{{ .Values.server.resources.limits.cpu }}"
+              memory: "{{ .Values.server.resources.limits.memory }}"
+            requests:
+              cpu: "{{ .Values.server.resources.requests.cpu }}"
+              memory: "{{ .Values.server.resources.requests.memory }}"
