@@ -1,0 +1,14 @@
+replicaCount: 1
+ingress:
+  enabled: true
+  hosts:
+    - grafana-ubuntu-dev.312ubuntu.com
+  annotations:
+    nginx.ingress.kubernetes.io/whitelist-source-range: "0.0.0.0/0"
+resources:
+  limits:
+    cpu: "1"
+    memory: "1Gi"
+  requests:
+    cpu: "500m"
+    memory: "512Mi"

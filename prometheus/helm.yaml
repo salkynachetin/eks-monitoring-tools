@@ -1,0 +1,7 @@
+apiVersion: v2
+name: eks-monitoring
+version: 0.1.0
+description: A Helm chart for deploying Prometheus and Grafana monitoring stack on AWS EKS
+type: application
+
+

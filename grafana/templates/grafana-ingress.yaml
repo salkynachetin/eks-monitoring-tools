@@ -1,0 +1,22 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: grafana-ingress
+  namespace: monitoring
+  annotations:
+    kubernetes.io/ingress.class: "nginx"
+    nginx.ingress.kubernetes.io/rewrite-target: /
+    # REMOVE OR COMMENT THIS TO ALLOW ANY IP:
+    # nginx.ingress.kubernetes.io/whitelist-source-range: "YOUR_PUBLIC_IP/32"
+spec:
+  rules:
+    - host: grafana-ubuntu-dev.312ubuntu.com  
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: grafana
+                port:
+                  number: 80
